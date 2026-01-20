@@ -15,7 +15,7 @@ const CourseFeedback = ({ courseTitle, courseId: propCourseId, onClose })  => {
 
  const handleSubmit = async (e) => {
   e.preventDefault();
-
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
   try {
     const token = localStorage.getItem("token");
 
@@ -30,7 +30,7 @@ const CourseFeedback = ({ courseTitle, courseId: propCourseId, onClose })  => {
     }
 
     await axios.post(
-      `http://localhost:5000/api/reviews/courses/${courseId}/review`,
+      `${API_URL}/api/reviews/courses/${courseId}/review`,
       {
         rating,
         feedback
